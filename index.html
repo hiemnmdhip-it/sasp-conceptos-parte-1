@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROTOCOLO SOSTENIBLE // V.4.1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* NUEVA PALETA: ECO-INDUSTRIAL (Sustituye a la Tech-Corporativa) */
+            --bg-color: #e8ece9; /* Gris Verdoso Claro (Papel Reciclado) */
+            --text-color: #1a2f1a; /* Verde Bosque Profundo (Sustituye al Negro) */
+            --accent-color: #4e7c30; /* Verde Hoja Industrial (Sustituye al Naranja) */
+            --border-color: #1a2f1a;
+            --secondary-accent: #827717; /* Verde Oliva/Musgo (Sustituye al Azul) */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Roboto Mono', monospace;
+            overflow-x: hidden;
+            border: 20px solid var(--text-color); /* Marco grueso alrededor de toda la web */
+        }
+
+        /* --- TIPOGRAFÍA MAXIMALISTA --- */
+        h1, h2, h3 {
+            font-family: 'Archivo Black', sans-serif;
+            text-transform: uppercase;
+            line-height: 0.9;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 8rem); /* Gigante y responsivo */
+            letter-spacing: -2px;
+            color: var(--text-color);
+            border-bottom: 5px solid var(--text-color);
+            padding: 2rem;
+            background: #f1f8e9; /* Fondo muy suave para el título */
+        }
+
+        h2 {
+            font-size: 3rem;
+            background: var(--text-color);
+            color: #e8ece9;
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            transform: skew(-5deg); /* Inclinación agresiva */
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            max-width: 60ch;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- NAVEGACIÓN STICKY --- */
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--accent-color);
+            border-bottom: 4px solid var(--text-color);
+            padding: 1rem 2rem;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: #fff; /* Logo en blanco para contraste */
+        }
+
+        .nav-links a {
+            color: #fff; /* Enlaces en blanco */
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 2rem;
+            border: 2px solid transparent;
+            padding: 0.5rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+            box-shadow: 4px 4px 0px var(--text-color);
+        }
+
+        /* --- LAYOUT INDUSTRIAL --- */
+        section {
+            padding: 6rem 2rem;
+            border-bottom: 4px solid var(--text-color);
+            position: relative;
+        }
+
+        /* Rejilla de fondo decorativa */
+        section::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(var(--text-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        /* Tarjetas de contenido con estilo "Documento Clasificado" */
+        .content-box {
+            background: white;
+            border: 3px solid var(--text-color);
+            padding: 3rem;
+            box-shadow: 15px 15px 0px var(--accent-color); /* Sombra Verde */
+            transition: transform 0.3s;
+        }
+
+        .content-box:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 20px 20px 0px var(--secondary-accent); /* Sombra Oliva al hover */
+        }
+
+        .number-badge {
+            font-family: 'Archivo Black';
+            font-size: 5rem;
+            color: rgba(26, 47, 26, 0.1); /* Marca de agua sutil */
+            position: absolute;
+            top: -2rem;
+            right: 1rem;
+            pointer-events: none;
+        }
+
+        /* --- IMÁGENES ESTILO RAW --- */
+        .img-wrapper {
+            position: relative;
+            border: 3px solid var(--text-color);
+            padding: 1rem;
+            background: white;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) sepia(20%) contrast(1.1); /* Toque sepia/tierra industrial */
+            transition: filter 0.5s;
+            display: block;
+        }
+
+        .img-wrapper:hover img {
+            filter: grayscale(0%) contrast(1); /* Color al pasar el ratón */
+        }
+
+        /* Etiquetas sobre las imágenes */
+        .img-tag {
+            position: absolute;
+            bottom: 2rem;
+            left: -1rem;
+            background: var(--accent-color);
+            color: #fff;
+            padding: 0.5rem 1.5rem;
+            font-weight: bold;
+            border: 2px solid var(--text-color);
+            transform: rotate(-2deg);
+        }
+
+        /* --- LISTAS TÉCNICAS --- */
+        ul {
+            list-style: none;
+            border-left: 5px solid var(--secondary-accent);
+            padding-left: 1.5rem;
+        }
+
+        ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        ul li strong {
+            background: #dcedc8; /* Fondo verde pálido para resaltar */
+            padding: 0 5px;
+            color: var(--text-color);
+        }
+
+        /* --- MOBILE --- */
+        @media (max-width: 900px) {
+            .grid-container { grid-template-columns: 1fr; }
+            h1 { font-size: 3.5rem; padding: 1rem; }
+            body { border-width: 0; }
+            .content-box { padding: 1.5rem; box-shadow: 8px 8px 0px var(--accent-color); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">ECO//SYSTEM_V4.1</div>
+        <div class="nav-links">
+            <a href="#introduccion">GUÍA</a>
+            <a href="#inicio">INICIO</a>
+            <a href="#conceptos">CONCEPTOS</a>
+            <a href="#accion">ACCIÓN</a>
+        </div>
+    </nav>
+
+    <header id="inicio">
+        <h1>INGENIERÍA<br><span style="color: var(--accent-color); background: transparent;">SOSTENIBLE</span><br>DEL FUTURO</h1>
+        <div style="padding: 2rem; font-size: 1.5rem; font-weight: bold; background: white; border-bottom: 4px solid var(--text-color);">
+            > REPORTE DE ACTIVIDAD: INTEGRACIÓN DE SISTEMAS PRODUCTIVOS Y MEDIO AMBIENTE
+        </div>
+    </header>
+
+    <section id="introduccion" style="background-color: var(--bg-color); border-bottom: 4px solid var(--text-color); padding-top: 4rem;">
+        <div class="grid-container" style="grid-template-columns: 1fr; max-width: 1100px;">
+            
+            <div style="background: white; border: 3px solid var(--text-color); box-shadow: 10px 10px 0px rgba(26, 47, 26, 0.1); padding: 4rem 3rem;">
+                <h2 style="background: transparent; color: var(--text-color); font-size: 2.5rem; border-bottom: 4px solid var(--accent-color); padding: 0 0 0.5rem 0; margin-bottom: 2rem; transform: none;">GUÍA DE CONTENIDOS</h2>
+                
+                <p style="color: var(--text-color); font-size: 1.25rem; font-weight: bold; max-width: 100%;">Guía práctica para la integración de la sostenibilidad en el sector tecnológico y productivo.</p>
+                <p style="color: var(--text-color); font-size: 1.1rem; max-width: 100%; margin-bottom: 3rem; opacity: 0.85;">El objetivo de esta actividad es mostrar cómo reducir el impacto ambiental en nuestra industria. A continuación, exploraremos <strong>6 módulos esenciales</strong> que explican de forma clara desde la creación de software eficiente y el uso de la economía circular, hasta la correcta gestión de residuos electrónicos (RAEE) y la normativa empresarial aplicable (ASG):</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    
+                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                        <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">01</span>
+                        <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">DESARROLLO WEB</p>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Digitalización y Green Coding</p>
+                    </div>
+
+                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                        <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">02</span>
+                        <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">IMPACTO CRÍTICO</p>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Consecuencias ambientales</p>
+                    </div>
+
+                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                        <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">03</span>
+                        <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">RECURSOS</p>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Materias primas y energía</p>
+                    </div>
+
+                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                        <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">04</span>
+                        <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">ECO-CIRCULAR</p>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Hardware y ciclo de vida</p>
+                    </div>
+
+                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                        <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">05</span>
+                        <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">RESIDUOS</p>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Gestión de RAEE y tóxicos</p>
+                    </div>
+
+                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                        <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">06</span>
+                        <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">VENTAJA ASG</p>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Sistemas de gestión (SGA)</p>
+                    </div>
+
+                </div>
+
+                <div style="margin-top: 3.5rem; text-align: center;">
+                    <a href="#conceptos" style="display: inline-block; background: var(--text-color); color: white; font-family: 'Archivo Black', sans-serif; padding: 1rem 3rem; text-decoration: none; font-size: 1.2rem; border: 2px solid var(--text-color); transition: 0.3s; box-shadow: 4px 4px 0px rgba(26, 47, 26, 0.3);">INICIAR LECTURA ▼</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <section id="conceptos">
+        <div class="grid-container">
+            <div class="content-box">
+                <span class="number-badge">01</span>
+                <h2>DESARROLLO // WEB</h2>
+                <p><strong>DEFINICIÓN:</strong> Modelo que equilibra economía, sociedad y ecosistema sin hipotecar el futuro.</p>
+                <p>Este enfoque responde a los <strong>Objetivos de Desarrollo Sostenible (ODS)</strong> de la Agenda 2030, integrando el bienestar social y la salud del ecosistema en el modelo de negocio.</p>
+                <p><strong>APLICACIÓN TÉCNICA:</strong></p>
+                <ul>
+                    <li><strong>Green Coding:</strong> Algoritmos optimizados para menor consumo de CPU.</li>
+                    <li><strong>Eco-Hosting:</strong> Servidores alimentados 100% por renovables.</li>
+                    <li><strong>Digitalización:</strong> Eliminación física de procesos (Cero Papel).</li>
+                    <li><strong>Eficiencia Operativa:</strong> Reducción de la huella de carbono digital mediante arquitecturas eficientes.</li>
+                </ul>
+            </div>
+            <div class="img-wrapper">
+                <img src="https://picsum.photos/id/1/800/600" alt="Código">
+                <div class="img-tag">DATA CENTER</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="grid-container" style="direction: rtl;"> <div class="content-box" style="direction: ltr;">
+                <span class="number-badge">02</span>
+                <h2>IMPACTO // CRÍTICO</h2>
+                <p>Fallos sistémicos derivados del modelo de producción histórico:</p>
+                <p>La prioridad absoluta de la rentabilidad sobre la seguridad ha causado tragedias evitables, como la del <strong>camping de Biescas</strong>, y la celebración de cumbres mundiales (Estocolmo '72, Río '92) para frenar el deterioro.</p>
+                <ul>
+                    <li><strong>CAMBIO CLIMÁTICO:</strong> Emisiones masivas de CO₂ provocando inestabilidad térmica global.</li>
+                    <li><strong>COLAPSO BIO:</strong> Deforestación y pérdida de biodiversidad que impide la regeneración del aire.</li>
+                    <li><strong>CONTAMINACIÓN:</strong> Deterioro severo de la calidad del aire, agua y suelo por vertidos industriales.</li>
+                </ul>
+            </div>
+            <div class="img-wrapper">
+                <img src="https://picsum.photos/id/16/800/600" alt="Naturaleza">
+                <div class="img-tag">MEDIO AMBIENTE</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="grid-container">
+            <div class="content-box">
+                <span class="number-badge">03</span>
+                <h2>RECURSOS // INPUTS</h2>
+                <p>Clasificación basada en la tasa de regeneración natural:</p>
+                <p>Es vital diferenciar entre "recursos de flujo" (inagotables si se cuidan) y "recursos de stock" (limitados), para evitar la escasez de materias primas en la producción.</p>
+                <ul>
+                    <li><strong>RENOVABLES:</strong> Inagotables con uso responsable.<br> (Ej: Solar, Eólica, Biodiversidad, Bosques).</li>
+                    <li><strong>NO RENOVABLES:</strong> Stock finito, se agotan.<br> (Ej: Petróleo, Minerales raros, Combustibles fósiles).</li>
+                </ul>
+            </div>
+            <div class="img-wrapper">
+                <img src="https://picsum.photos/id/98/800/600" alt="Energía">
+                <div class="img-tag">ENERGÍA</div>
+            </div>
+        </div>
+    </section>
+
+    <div style="background: var(--text-color); color: var(--accent-color); padding: 2rem; text-align: center; font-family: 'Archivo Black'; font-size: 2rem; overflow: hidden; white-space: nowrap;">
+        ESTRATEGIAS DE ACCIÓN /// ESTRATEGIAS DE ACCIÓN /// ESTRATEGIAS DE ACCIÓN /// ESTRATEGIAS DE ACCIÓN ///
+    </div>
+
+    <section id="accion">
+        <div class="grid-container" style="direction: rtl;">
+            <div class="content-box" style="direction: ltr;">
+                <span class="number-badge">04</span>
+                <h2>ECONOMÍA // CIRCULAR</h2>
+                <p>Romper el ciclo "Extraer-Usar-Tirar". Mantener recursos en loop.</p>
+                <p>Se utiliza el <strong>Análisis del Ciclo de Vida (ACV)</strong> para evaluar el impacto ambiental de un producto desde su creación hasta su fin, fomentando la eco-innovación.</p>
+                <p><strong>APLICACIÓN HARDWARE:</strong></p>
+                <ul>
+                    <li><strong>Refurbished:</strong> Reacondicionar servidores en lugar de destruir.</li>
+                    <li><strong>Diseño Modular:</strong> Permitir cambio de piezas individuales.</li>
+                    <li><strong>Minería Urbana:</strong> Recuperar oro de placas base antiguas.</li>
+                    <li><strong>Servitización:</strong> Vender el uso del servicio en lugar del producto físico.</li>
+                </ul>
+            </div>
+            <div class="img-wrapper">
+                <img src="https://picsum.photos/id/201/800/600" alt="Tecnología">
+                <div class="img-tag">HARDWARE</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="grid-container">
+            <div class="content-box">
+                <span class="number-badge">05</span>
+                <h2>RESIDUOS // PELIGRO</h2>
+                <p>Gestión crítica de elementos tóxicos (RAEE y Baterías).</p>
+                <p>Es obligatorio seguir la jerarquía de residuos: primero prevención, luego preparación para reutilización, reciclado y, por último, valorización.</p>
+                <ul>
+                    <li><strong>RIESGO:</strong> Fugas de Litio, Mercurio y Plomo.</li>
+                    <li><strong>PROTOCOLO:</strong> Prohibido vertedero común. Desmontaje en planta autorizada para descontaminación.</li>
+                    <li><strong>TECNOLOGÍAS:</strong> Incineración controlada, compostaje y reciclaje especializado.</li>
+                </ul>
+            </div>
+            <div class="img-wrapper">
+                <img src="https://picsum.photos/id/134/800/600" alt="Industrial">
+                <div class="img-tag">RECICLAJE</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="grid-container" style="direction: rtl;">
+            <div class="content-box" style="direction: ltr; border-color: var(--secondary-accent);">
+                <span class="number-badge">06</span>
+                <h2 style="background: var(--secondary-accent);">VENTAJA // ASG</h2>
+                <p>Integrar criterios Ambientales, Sociales y de Gobernanza.</p>
+                <p>Implementación de Sistemas de Gestión Ambiental (SGA) bajo normas como la <strong>ISO 14001</strong> o el Reglamento europeo <strong>EMAS</strong>.</p>
+                <ul>
+                    <li><strong>REPUTACIÓN:</strong> Atracción de inversores y clientes verdes.</li>
+                    <li><strong>COMPETITIVIDAD:</strong> Acceso a licitaciones públicas (EDP - Declaraciones Ambientales de Producto).</li>
+                    <li><strong>EFICIENCIA:</strong> Menos gasto energético = Más margen.</li>
+                    <li><strong>RESPONSABILIDAD SOCIAL:</strong> Mejora de la seguridad y salud laboral.</li>
+                </ul>
+            </div>
+            <div class="img-wrapper">
+                <img src="https://picsum.photos/id/60/800/600" alt="Oficina">
+                <div class="img-tag">CORPORATIVO</div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: var(--text-color); color: #fff; padding: 4rem 2rem; text-align: center;">
+        <p style="color: var(--accent-color); margin: 0 auto;">// FIN DEL REPORTE //</p>
+        <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.5;">Actividad basada en documentación técnica oficial.</p>
+    </footer>
+
+</body>
+</html>
