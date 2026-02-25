@@ -24,6 +24,11 @@
             box-sizing: border-box;
         }
 
+        /* --- DESPLAZAMIENTO SUAVE AÑADIDO --- */
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
@@ -91,7 +96,7 @@
             margin-left: 2rem;
             border: 2px solid transparent;
             padding: 0.5rem;
-            transition: 0.3s;
+            transition: all 0.3s ease; /* Transición suavizada */
         }
 
         .nav-links a:hover {
@@ -134,7 +139,7 @@
             border: 3px solid var(--text-color);
             padding: 3rem;
             box-shadow: 15px 15px 0px var(--accent-color); /* Sombra Verde */
-            transition: transform 0.3s;
+            transition: all 0.4s ease; /* Transición suavizada para sombra y movimiento */
         }
 
         .content-box:hover {
@@ -165,7 +170,7 @@
             height: 400px;
             object-fit: cover;
             filter: grayscale(100%) sepia(20%) contrast(1.1); /* Toque sepia/tierra industrial */
-            transition: filter 0.5s;
+            transition: filter 0.6s ease; /* Transición suavizada */
             display: block;
         }
 
@@ -203,6 +208,40 @@
             color: var(--text-color);
         }
 
+        /* --- CLASES NUEVAS PARA TRANSICIONES SUAVES --- */
+        
+        /* Animación de aparición al hacer scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Animación suave para las tarjetas de introducción */
+        .intro-card {
+            transition: all 0.3s ease !important;
+        }
+        .intro-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 6px 6px 0px var(--text-color);
+            border-color: var(--accent-color) !important;
+        }
+
+        /* Animación suave para el botón de iniciar lectura */
+        .btn-start {
+            transition: all 0.3s ease !important;
+        }
+        .btn-start:hover {
+            background: var(--accent-color) !important;
+            box-shadow: 6px 6px 0px var(--text-color) !important;
+            transform: translateY(-3px);
+        }
+
         /* --- MOBILE --- */
         @media (max-width: 900px) {
             .grid-container { grid-template-columns: 1fr; }
@@ -225,14 +264,14 @@
         </div>
     </nav>
 
-    <header id="inicio">
+    <header id="inicio" class="fade-in-section">
         <h1>INGENIERÍA<br><span style="color: var(--accent-color); background: transparent;">SOSTENIBLE</span><br>DEL FUTURO</h1>
         <div style="padding: 2rem; font-size: 1.5rem; font-weight: bold; background: white; border-bottom: 4px solid var(--text-color);">
             > REPORTE DE ACTIVIDAD: INTEGRACIÓN DE SISTEMAS PRODUCTIVOS Y MEDIO AMBIENTE
         </div>
     </header>
 
-    <section id="introduccion" style="background-color: var(--bg-color); border-bottom: 4px solid var(--text-color); padding-top: 4rem;">
+    <section id="introduccion" class="fade-in-section" style="background-color: var(--bg-color); border-bottom: 4px solid var(--text-color); padding-top: 4rem;">
         <div class="grid-container" style="grid-template-columns: 1fr; max-width: 1100px;">
             
             <div style="background: white; border: 3px solid var(--text-color); box-shadow: 10px 10px 0px rgba(26, 47, 26, 0.1); padding: 4rem 3rem;">
@@ -243,37 +282,37 @@
                 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
                     
-                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                    <div class="intro-card" style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden;">
                         <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">01</span>
                         <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">DESARROLLO WEB</p>
                         <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Digitalización y Green Coding</p>
                     </div>
 
-                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                    <div class="intro-card" style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden;">
                         <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">02</span>
                         <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">IMPACTO CRÍTICO</p>
                         <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Consecuencias ambientales</p>
                     </div>
 
-                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                    <div class="intro-card" style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden;">
                         <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">03</span>
                         <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">RECURSOS</p>
                         <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Materias primas y energía</p>
                     </div>
 
-                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                    <div class="intro-card" style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden;">
                         <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">04</span>
                         <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">ECO-CIRCULAR</p>
                         <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Hardware y ciclo de vida</p>
                     </div>
 
-                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                    <div class="intro-card" style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden;">
                         <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">05</span>
                         <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">RESIDUOS</p>
                         <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Gestión de RAEE y tóxicos</p>
                     </div>
 
-                    <div style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden; transition: transform 0.2s;">
+                    <div class="intro-card" style="background: #f4f7f4; border: 2px solid var(--text-color); padding: 1.5rem 1rem; position: relative; overflow: hidden;">
                         <span style="font-family: 'Archivo Black'; color: rgba(78, 124, 48, 0.15); font-size: 4rem; position: absolute; top: -10px; right: -5px; line-height: 1;">06</span>
                         <p style="color: var(--text-color); font-weight: bold; font-size: 1.1rem; margin: 0; position: relative; z-index: 2;">VENTAJA ASG</p>
                         <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8; position: relative; z-index: 2;">Sistemas de gestión (SGA)</p>
@@ -282,13 +321,14 @@
                 </div>
 
                 <div style="margin-top: 3.5rem; text-align: center;">
-                    <a href="#conceptos" style="display: inline-block; background: var(--text-color); color: white; font-family: 'Archivo Black', sans-serif; padding: 1rem 3rem; text-decoration: none; font-size: 1.2rem; border: 2px solid var(--text-color); transition: 0.3s; box-shadow: 4px 4px 0px rgba(26, 47, 26, 0.3);">INICIAR LECTURA ▼</a>
+                    <a href="#conceptos" class="btn-start" style="display: inline-block; background: var(--text-color); color: white; font-family: 'Archivo Black', sans-serif; padding: 1rem 3rem; text-decoration: none; font-size: 1.2rem; border: 2px solid var(--text-color); box-shadow: 4px 4px 0px rgba(26, 47, 26, 0.3);">INICIAR LECTURA ▼</a>
                 </div>
             </div>
 
         </div>
     </section>
-    <section id="conceptos">
+
+    <section id="conceptos" class="fade-in-section">
         <div class="grid-container">
             <div class="content-box">
                 <span class="number-badge">01</span>
@@ -310,7 +350,7 @@
         </div>
     </section>
 
-    <section>
+    <section class="fade-in-section">
         <div class="grid-container" style="direction: rtl;"> <div class="content-box" style="direction: ltr;">
                 <span class="number-badge">02</span>
                 <h2>IMPACTO // CRÍTICO</h2>
@@ -329,7 +369,7 @@
         </div>
     </section>
 
-    <section>
+    <section class="fade-in-section">
         <div class="grid-container">
             <div class="content-box">
                 <span class="number-badge">03</span>
@@ -348,11 +388,11 @@
         </div>
     </section>
 
-    <div style="background: var(--text-color); color: var(--accent-color); padding: 2rem; text-align: center; font-family: 'Archivo Black'; font-size: 2rem; overflow: hidden; white-space: nowrap;">
+    <div class="fade-in-section" style="background: var(--text-color); color: var(--accent-color); padding: 2rem; text-align: center; font-family: 'Archivo Black'; font-size: 2rem; overflow: hidden; white-space: nowrap;">
         ESTRATEGIAS DE ACCIÓN /// ESTRATEGIAS DE ACCIÓN /// ESTRATEGIAS DE ACCIÓN /// ESTRATEGIAS DE ACCIÓN ///
     </div>
 
-    <section id="accion">
+    <section id="accion" class="fade-in-section">
         <div class="grid-container" style="direction: rtl;">
             <div class="content-box" style="direction: ltr;">
                 <span class="number-badge">04</span>
@@ -374,7 +414,7 @@
         </div>
     </section>
 
-    <section>
+    <section class="fade-in-section">
         <div class="grid-container">
             <div class="content-box">
                 <span class="number-badge">05</span>
@@ -394,7 +434,7 @@
         </div>
     </section>
 
-    <section>
+    <section class="fade-in-section">
         <div class="grid-container" style="direction: rtl;">
             <div class="content-box" style="direction: ltr; border-color: var(--secondary-accent);">
                 <span class="number-badge">06</span>
@@ -415,10 +455,25 @@
         </div>
     </section>
 
-    <footer style="background: var(--text-color); color: #fff; padding: 4rem 2rem; text-align: center;">
+    <footer class="fade-in-section" style="background: var(--text-color); color: #fff; padding: 4rem 2rem; text-align: center;">
         <p style="color: var(--accent-color); margin: 0 auto;">// FIN DEL REPORTE //</p>
         <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.5;">Actividad basada en documentación técnica oficial.</p>
     </footer>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 }); // Se activa cuando el 10% del elemento es visible
+
+            document.querySelectorAll('.fade-in-section').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
 </body>
 </html>
